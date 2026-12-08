@@ -1,41 +1,46 @@
-# CivicFix — HTML, CSS and JavaScript
+# CivicFix — Smart Civic Issue Reporting
 
-A standalone conversion of the supplied CivicFix Lovable frontend. All nine pages contain their own HTML markup. There is no React, TypeScript, router, npm dependency, build step or Lovable configuration required to run the website.
+CivicFix is a responsive civic-service portal where residents can report local problems and follow their progress. It brings citizen reporting and municipal workflows together in a browser-based frontend.
 
-## Start
+**Hosted website:** [https://civicfix-rust.vercel.app](https://civicfix-rust.vercel.app)
 
-Open `index.html` in a modern browser, or open this folder in VS Code and start Live Server. For a local HTTP server, run this from the `CivicFix-HTML` directory:
+## Project modules
 
-```sh
-python -m http.server 8000
-```
+- **Home:** Overview of the portal and its reporting process.
+- **Citizen reporting:** Submit an issue with category, description, location, and optional photo.
+- **Complaint registration and validation:** Review submitted details and demonstrate complaint validation.
+- **Status tracking:** Follow Reported, Validated, Reviewed, Assigned, and Resolved stages, with a timestamped update history.
+- **Feedback and rating:** Provide a rating and feedback after resolution.
+- **Field worker portal:** View and update assigned work.
+- **Municipal admin portal:** Demonstrate complaint review, classification, and assignment.
+- **Forms reference:** View the forms used across the portal.
 
-Then visit `http://localhost:8000`. Geolocation requires browser permission and a secure context (localhost or HTTPS).
+## Technologies and modules used
 
-## Files
+- **HTML5** — Page structure and accessible forms across the nine portal pages.
+- **CSS3** — Responsive layout, visual styling, status indicators, and animations in the bundled stylesheet.
+- **Vanilla JavaScript (ES6+)** — Browser-side navigation, form validation, previews, demo tracking updates, and interactive controls. No JavaScript framework or third-party runtime package is required.
+- **Tailwind CSS utilities** — Utility classes included in the compiled CSS; no build step is needed to serve the site.
+- **Google Fonts** — DM Sans and Bricolage Grotesque, with system font fallbacks.
+- **Vercel** — Static hosting and routing configured in [`vercel.json`](./vercel.json).
 
-- `index.html` — Home
-- `citizen.html` — Combined citizen reporting and complaint registration
-- `complaint-registration.html` — Legacy URL that redirects to the combined registration form
-- `complaint-validation.html` — Validation
-- `status-tracking.html` — Five-stage complaint tracking and timestamped update history
-- `feedback-and-rating.html` — Feedback
-- `field-worker.html` — Field worker interface
-- `municipal-admin.html` — Municipal admin interface
-- `forms.html` — All user-story forms
-- `css/style.css` — Local compiled CSS, including original design tokens, responsive utilities and animation styles
-- `js/script.js` — Native JavaScript form and UI behavior
-- `assets/civicfix-emblem.png` — 64x64 PNG used as the site favicon and header/footer emblem
-- `assets/civic-hero.svg` — Home-page hero illustration
+## Project structure
 
-The original font families (DM Sans and Bricolage Grotesque) load from Google Fonts when internet is available. System font fallbacks work offline. Inline SVG icons recreate the original icon style without a library; some paths differ slightly from the Lucide originals.
+The website source is in [`CivicFix-HTML/`](./CivicFix-HTML/):
 
-## Production
+- `index.html` — Home page
+- `citizen.html` — Citizen issue reporting
+- `complaint-registration.html` — Registration entry page
+- `complaint-validation.html` — Validation workflow
+- `status-tracking.html` — Complaint progress and update history
+- `feedback-and-rating.html` — Feedback form
+- `field-worker.html` — Field worker workflow
+- `municipal-admin.html` — Municipal admin workflow
+- `forms.html` — Forms reference
+- `css/style.css` — Compiled styles and responsive utilities
+- `js/script.js` — Browser-side interactions
+- `assets/` — Favicon, emblem, and illustrations
 
-The static demo is deployed at [civicfix-rust.vercel.app](https://civicfix-rust.vercel.app). The repository-root `vercel.json` configures the page and asset routes.
+## Demo limitations
 
-## Behavior and verification
-
-The original was a frontend-only demo. No complaints, photos, IDs, task assignments or ratings are transmitted to a server or stored in a database. Tracking displays the stages Reported, Validated, Reviewed, Assigned and Resolved. Entering a stage name advances the timeline; other updates appear in its timestamped activity history. Tracking data resets on reload. Registration generates a demonstration ID; the feedback page accepts a star rating and optional comment.
-
-All local file references and anchor targets were checked. The nine pages were rendered in Chromium at desktop (1440px) and mobile (390px) widths using the actual HTML and inlined copies of the bundled CSS and JS because the test environment blocks file and localhost navigation. Tested mobile menu, complaint validation, registration, image/PDF selection and removal/reset behavior, citizen report and status form, star ratings and resolved-state gating, five-stage tracking progression and update history, admin classification and assignment, and field worker task/resolution submissions. No JavaScript exceptions were observed in those checks. Live geolocation permission and Google Fonts network loading were not verified in this environment.
+This project is a frontend demonstration and does not connect to a municipal backend. Complaints, photos, tracking updates, assignments, and ratings are not submitted to a server or saved to a database. Tracking updates remain in the page and reset when it reloads.
