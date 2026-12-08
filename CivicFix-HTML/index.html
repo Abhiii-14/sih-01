@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>CivicFix - Smart Civic Issue Reporting</title>
+        <meta
+            name="description"
+            content="CivicFix helps residents report local issues and follow them through review, assignment, and resolution."
+        />
+        <link rel="icon" href="assets/civicfix-emblem.png" type="image/png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap"
+        />
+        <link rel="stylesheet" href="css/style.css" />
+        <script src="js/script.js" defer></script>
+        <noscript
+            ><style>
+                .reveal {
+                    opacity: 1 !important;
+                    transform: none !important;
+                }
+            </style></noscript
+        >
+    </head>
+    <body class="home-page">
+        <div class="flex min-h-screen flex-col">
+            <!-- Site header and navigation -->
+            <header
+                class="sticky top-0 z-50 border-b transition-all duration-300 border-transparent bg-background"
+            >
+                <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+                    <a
+                        class="group flex items-center gap-2.5"
+                        aria-label="CivicFix home"
+                        href="index.html"
+                        ><span
+                            class="grid size-9 place-items-center rounded-xl bg-brand shadow-lift transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105"
+                            ><svg viewBox="0 0 64 64" class="size-6" aria-hidden="true">
+                                <path
+                                    d="M32 11c-8.300 0-15 6.500-15 14.600C17 36.500 32 51 32 51s15-14.500 15-25.400C47 17.500 40.300 11 32 11z"
+                                    class="fill-primary-foreground"
+                                ></path>
+                                <path
+                                    d="M25.500 26l4.700 4.700 8.600-9"
+                                    fill="none"
+                                    stroke-width="4.500"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="stroke-primary"
+                                ></path></svg></span
+                        ><span class="font-display text-xl font-bold tracking-tight"
+                            >Civic<span class="text-primary">Fix</span></span
+                        ></a
+                    >
+                    <nav aria-label="Main navigation" class="hidden items-center gap-0.5 xl:flex">
+                        <a
+                            class="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-primary"
+                            href="index.html"
+                            data-status="active"
+                            aria-current="page"
+                            >Home</a
+                        ><a
+                            class="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-primary"
+                            href="complaint-registration.html"
+                            >Registration</a
+                        ><a
+                            class="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-primary"
+                            href="complaint-validation.html"
+                            >Validation</a
+                        ><a
+                            class="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-primary"
+                            href="status-tracking.html"
+                            >Tracking</a
+                        ><a
+                            class="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-primary"
+                            href="feedback-and-rating.html"
+                            >Feedback</a
+                        ><a
+                            class="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-primary"
+                            href="field-worker.html"
+                            >Field Worker</a
+                        ><a
+                            class="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-primary"
+                            href="municipal-admin.html"
+                            >Admin</a
+                        >
+                    </nav>
+                    <div class="flex items-center gap-2">
+                        <a
+                            class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 rounded-full bg-brand text-primary-foreground shadow-lift transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 h-9 px-4 py-2 group hidden sm:inline-flex"
+                            href="citizen.html#report-issue"
+                            >Report an issue<svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                                class="transition-transform duration-300 group-hover:translate-x-0.5"
+                            >
+                                <path d="M5 12h14m-7-7 7 7-7 7" /></svg></a
+                        ><button
+                            type="button"
+                            class="grid size-10 place-items-center rounded-full border border-border bg-card transition-colors hover:bg-secondary xl:hidden"
+                            aria-expanded="false"
+                            aria-controls="mobile-nav"
+                            aria-label="Open menu"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                width="24"
+                                height="24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                                class="size-5"
+                            >
+                                <path d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <nav
+                    id="mobile-nav"
+                    hidden
+                    aria-label="Main navigation"
+                    class="animate-pop border-t border-border px-5 pb-5 pt-3 xl:hidden"
+                >
+                    <div class="mx-auto grid max-w-6xl gap-1 sm:grid-cols-2">
+                        <a
+                            class="rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-primary"
+                            href="index.html"
+                            data-status="active"
+                            aria-current="page"
+                            >Home</a
+                        ><a
+                            class="rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-primary"
+                            href="complaint-registration.html"
+                            >Registration</a
+                        ><a
+                            class="rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-primary"
+                            href="complaint-validation.html"
+                            >Validation</a
+                        ><a
+                            class="rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-primary"
+                            href="status-tracking.html"
+                            >Tracking</a
+                        ><a
+                            class="rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-primary"
+                            href="feedback-and-rating.html"
+                            >Feedback</a
+                        ><a
+                            class="rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-primary"
+                            href="field-worker.html"
+                            >Field Worker</a
+                        ><a
+                            class="rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-primary"
+                            href="municipal-admin.html"
+                            >Admin</a
+                        >
+                    </div>
+                </nav>
+            </header>
+            <!-- Main page content -->
+            <main class="flex-1">
+                <!-- Page introduction -->
+                <section class="relative isolate overflow-hidden bg-ink text-ink-foreground">
+                    <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+                    <div
+                        class="animate-blob absolute -left-32 -top-40 -z-10 size-[30rem] rounded-full bg-primary-glow/30 blur-3xl"
+                        aria-hidden="true"
+                    ></div>
+                    <div
+                        class="animate-blob absolute -bottom-48 right-0 -z-10 size-[28rem] rounded-full bg-highlight/20 blur-3xl [animation-delay:-7s]"
+                        aria-hidden="true"
+                    ></div>
+                    <div
+                        class="mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 md:py-28 lg:grid-cols-[1.1fr_0.9fr]"
+                    >
+                        <div>
+                            <p
+                                class="animate-fade-up inline-flex items-center gap-2 rounded-full border border-ink-foreground/15 bg-ink-foreground/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-highlight"
+                            >
+                                <span class="relative flex size-2"
+                                    ><span
+                                        class="absolute inline-flex size-full animate-ping rounded-full bg-highlight opacity-70"
+                                    ></span
+                                    ><span
+                                        class="relative inline-flex size-2 rounded-full bg-highlight"
+                                    ></span></span
+                                >Smart Civic Issue Reporting
+                            </p>
+                            <h1
+                                class="animate-fade-up mt-6 text-5xl font-extrabold leading-[1.02] [animation-delay:100ms] md:text-7xl"
+                            >
+                                <span class="hero-title-glow">Report a civic issue.</span>
+                                <span class="text-brand hero-title-glow">Track it to a fix.</span>
+                            </h1>
+                            <p
+                                class="animate-fade-up mt-6 max-w-xl text-lg leading-relaxed text-ink-foreground/70 [animation-delay:200ms]"
+                            >
+                                Report local problems like potholes, broken streetlights, garbage,
+                                or water leaks. Add a location and photo, then follow the complaint
+                                through resolution.
+                            </p>
+                            <div
+                                class="animate-fade-up mt-9 flex flex-wrap gap-3 [animation-delay:300ms]"
+                            >
+                                <a
+                                    class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 rounded-full bg-brand text-primary-foreground shadow-lift transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 h-10 px-8 group h-12 text-base"
+                                    href="citizen.html#report-issue"
+                                    >Report an issue<svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        width="24"
+                                        height="24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        class="transition-transform duration-300 group-hover:translate-x-1"
+                                    >
+                                        <path d="M5 12h14m-7-7 7 7-7 7" /></svg></a
+                                ><a
+                                    class="inline-flex h-12 items-center rounded-full border border-ink-foreground/25 px-8 text-base font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-ink-foreground/60 hover:bg-ink-foreground/10"
+                                    href="status-tracking.html"
+                                    >Track a complaint</a
+                                >
+                            </div>
+                            <ul
+                                class="animate-fade-up mt-10 flex flex-wrap gap-2 [animation-delay:400ms]"
+                            >
+                                <li
+                                    class="inline-flex items-center gap-2 rounded-full bg-ink-foreground/5 px-3.5 py-1.5 text-sm text-ink-foreground/80 transition-colors hover:bg-ink-foreground/10"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        width="24"
+                                        height="24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        class="size-4 text-primary-glow"
+                                    >
+                                        <rect x="2" y="6" width="20" height="8" rx="1" />
+                                        <path d="M6 14v7m12-7v7M2 10l4-4m2 8 8-8m0 8 6-6" /></svg
+                                    >Potholes
+                                </li>
+                                <li
+                                    class="inline-flex items-center gap-2 rounded-full bg-ink-foreground/5 px-3.5 py-1.5 text-sm text-ink-foreground/80 transition-colors hover:bg-ink-foreground/10"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        width="24"
+                                        height="24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        class="size-4 text-primary-glow"
+                                    >
+                                        <path
+                                            d="M9 18h6m-5 4h4M9 15c0-2-4-3-4-8a7 7 0 1 1 14 0c0 5-4 6-4 8"
+                                        /></svg
+                                    >Broken streetlights
+                                </li>
+                                <li
+                                    class="inline-flex items-center gap-2 rounded-full bg-ink-foreground/5 px-3.5 py-1.5 text-sm text-ink-foreground/80 transition-colors hover:bg-ink-foreground/10"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        width="24"
+                                        height="24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        class="size-4 text-primary-glow"
+                                    >
+                                        <path
+                                            d="M3 6h18M8 6V4h8v2M5 6l1 15h12l1-15M10 10v7m4-7v7"
+                                        /></svg
+                                    >Garbage
+                                </li>
+                                <li
+                                    class="inline-flex items-center gap-2 rounded-full bg-ink-foreground/5 px-3.5 py-1.5 text-sm text-ink-foreground/80 transition-colors hover:bg-ink-foreground/10"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        width="24"
+                                        height="24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        class="size-4 text-primary-glow"
+                                    >
+                                        <path
+                                            d="M7 16a4 4 0 0 0 4-4c0-2-4-7-4-7s-4 5-4 7a4 4 0 0 0 4 4Zm9 5a5 5 0 0 0 5-5c0-3-5-9-5-9s-5 6-5 9a5 5 0 0 0 5 5Z"
+                                        /></svg
+                                    >Water leaks
+                                </li>
+                            </ul>
+                        </div>
+                        <div
+                            class="animate-fade-up relative [animation-delay:350ms]"
+                            aria-hidden="true"
+                        ></div>
+                    </div>
+                </section>
+                <!-- Reporting process overview -->
+                <section class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+                    <div class="reveal" style="transition-delay: 0ms">
+                        <p class="text-sm font-semibold uppercase tracking-widest text-primary">
+                            The process
+                        </p>
+                        <h2 class="mt-3 text-4xl font-bold md:text-5xl">How it works</h2>
+                    </div>
+                    <ol class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                        <li>
+                            <div class="reveal h-full" style="transition-delay: 0ms">
+                                <div
+                                    class="group relative h-full overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lift"
+                                >
+                                    <span
+                                        class="absolute right-5 top-4 font-display text-5xl font-extrabold text-secondary transition-colors duration-500 group-hover:text-primary/15"
+                                        >01</span
+                                    ><span
+                                        class="grid size-12 place-items-center rounded-2xl bg-secondary text-primary transition-all duration-500 group-hover:rotate-6 group-hover:bg-brand group-hover:text-primary-foreground"
+                                        ><svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24"
+                                            width="24"
+                                            height="24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                            class="size-6"
+                                        >
+                                            <path
+                                                d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"
+                                            />
+                                            <circle cx="12" cy="10" r="3" /></svg
+                                    ></span>
+                                    <h3 class="mt-6 text-xl font-bold">Report</h3>
+                                    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                        Describe the issue and add its location.
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="reveal h-full" style="transition-delay: 110ms">
+                                <div
+                                    class="group relative h-full overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lift"
+                                >
+                                    <span
+                                        class="absolute right-5 top-4 font-display text-5xl font-extrabold text-secondary transition-colors duration-500 group-hover:text-primary/15"
+                                        >02</span
+                                    ><span
+                                        class="grid size-12 place-items-center rounded-2xl bg-secondary text-primary transition-all duration-500 group-hover:rotate-6 group-hover:bg-brand group-hover:text-primary-foreground"
+                                        ><svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24"
+                                            width="24"
+                                            height="24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                            class="size-6"
+                                        >
+                                            <rect x="8" y="3" width="8" height="4" rx="1" />
+                                            <path
+                                                d="M8 5H5a1 1 0 0 0-1 1v15h16V6a1 1 0 0 0-1-1h-3m-8 9 3 3 5-5"
+                                            /></svg
+                                    ></span>
+                                    <h3 class="mt-6 text-xl font-bold">Review</h3>
+                                    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                        Staff classify and route the complaint.
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="reveal h-full" style="transition-delay: 220ms">
+                                <div
+                                    class="group relative h-full overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lift"
+                                >
+                                    <span
+                                        class="absolute right-5 top-4 font-display text-5xl font-extrabold text-secondary transition-colors duration-500 group-hover:text-primary/15"
+                                        >03</span
+                                    ><span
+                                        class="grid size-12 place-items-center rounded-2xl bg-secondary text-primary transition-all duration-500 group-hover:rotate-6 group-hover:bg-brand group-hover:text-primary-foreground"
+                                        ><svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24"
+                                            width="24"
+                                            height="24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                            class="size-6"
+                                        >
+                                            <path
+                                                d="M14.7 6.3a5 5 0 0 0 6.8 6.8l-9.8 9a2 2 0 0 1-2.8-2.8l9-9a5 5 0 0 1-6.8-6.8l3.6 3.6Z"
+                                                transform="translate(-3 -2)"
+                                            /></svg
+                                    ></span>
+                                    <h3 class="mt-6 text-xl font-bold">Resolve</h3>
+                                    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                        A field worker completes the assigned task.
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="reveal h-full" style="transition-delay: 330ms">
+                                <div
+                                    class="group relative h-full overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lift"
+                                >
+                                    <span
+                                        class="absolute right-5 top-4 font-display text-5xl font-extrabold text-secondary transition-colors duration-500 group-hover:text-primary/15"
+                                        >04</span
+                                    ><span
+                                        class="grid size-12 place-items-center rounded-2xl bg-secondary text-primary transition-all duration-500 group-hover:rotate-6 group-hover:bg-brand group-hover:text-primary-foreground"
+                                        ><svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24"
+                                            width="24"
+                                            height="24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                            class="size-6"
+                                        >
+                                            <path d="M21 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 15-4Z" />
+                                            <path
+                                                d="M12 14s-5-3-3-5c1-1 2-1 3 0 1-1 2-1 3 0 2 2-3 5-3 5Z"
+                                            /></svg
+                                    ></span>
+                                    <h3 class="mt-6 text-xl font-bold">Follow up</h3>
+                                    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                        Check progress and leave feedback.
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                    </ol>
+                </section>
+                <!-- Portal selection -->
+                <section class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+                    <div class="reveal" style="transition-delay: 0ms">
+                        <p class="text-sm font-semibold uppercase tracking-widest text-primary">
+                            Get started
+                        </p>
+                        <h2 class="mt-3 text-4xl font-bold md:text-5xl">Choose a portal</h2>
+                        <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+                            Select the portal for your role to report an issue, review complaints,
+                            or coordinate field work.
+                        </p>
+                    </div>
+                    <div class="mt-8 grid gap-5 md:grid-cols-3">
+                        <div class="reveal" style="transition-delay: 0ms">
+                            <a
+                                class="group relative block h-full overflow-hidden rounded-3xl border border-border bg-card p-7 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-transparent hover:shadow-lift"
+                                href="citizen.html"
+                                ><span
+                                    class="absolute inset-0 bg-brand opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                                    aria-hidden="true"
+                                ></span
+                                ><span class="relative flex items-start justify-between"
+                                    ><span
+                                        class="grid size-14 place-items-center rounded-2xl bg-secondary text-primary transition-colors duration-500 group-hover:bg-primary-foreground/15 group-hover:text-primary-foreground"
+                                        ><svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24"
+                                            width="24"
+                                            height="24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                            class="size-7"
+                                        >
+                                            <path
+                                                d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M16 4a4 4 0 0 1 0 8"
+                                            />
+                                            <circle cx="9" cy="8" r="4" /></svg></span
+                                    ><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        width="24"
+                                        height="24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        class="size-6 text-muted-foreground transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary-foreground"
+                                    >
+                                        <path d="M7 17 17 7M7 7h10v10" /></svg></span
+                                ><strong
+                                    class="relative mt-8 block font-display text-2xl font-bold transition-colors duration-500 group-hover:text-primary-foreground"
+                                    >Resident</strong
+                                ><span
+                                    class="relative mt-2 block text-sm text-muted-foreground transition-colors duration-500 group-hover:text-primary-foreground/80"
+                                    >Report issues and track progress</span
+                                ></a
+                            >
+                        </div>
+                        <div class="reveal" style="transition-delay: 110ms">
+                            <a
+                                class="group relative block h-full overflow-hidden rounded-3xl border border-border bg-card p-7 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-transparent hover:shadow-lift"
+                                href="municipal-admin.html"
+                                ><span
+                                    class="absolute inset-0 bg-brand opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                                    aria-hidden="true"
+                                ></span
+                                ><span class="relative flex items-start justify-between"
+                                    ><span
+                                        class="grid size-14 place-items-center rounded-2xl bg-secondary text-primary transition-colors duration-500 group-hover:bg-primary-foreground/15 group-hover:text-primary-foreground"
+                                        ><svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24"
+                                            width="24"
+                                            height="24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                            class="size-7"
+                                        >
+                                            <path d="M20 13c0 5-8 9-8 9S4 18 4 13V5l8-3 8 3Z" />
+                                            <path d="m9 12 2 2 4-4" /></svg></span
+                                    ><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        width="24"
+                                        height="24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        class="size-6 text-muted-foreground transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary-foreground"
+                                    >
+                                        <path d="M7 17 17 7M7 7h10v10" /></svg></span
+                                ><strong
+                                    class="relative mt-8 block font-display text-2xl font-bold transition-colors duration-500 group-hover:text-primary-foreground"
+                                    >Municipal admin</strong
+                                ><span
+                                    class="relative mt-2 block text-sm text-muted-foreground transition-colors duration-500 group-hover:text-primary-foreground/80"
+                                    >Review complaints and assign work</span
+                                ></a
+                            >
+                        </div>
+                        <div class="reveal" style="transition-delay: 220ms">
+                            <a
+                                class="group relative block h-full overflow-hidden rounded-3xl border border-border bg-card p-7 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-transparent hover:shadow-lift"
+                                href="field-worker.html"
+                                ><span
+                                    class="absolute inset-0 bg-brand opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                                    aria-hidden="true"
+                                ></span
+                                ><span class="relative flex items-start justify-between"
+                                    ><span
+                                        class="grid size-14 place-items-center rounded-2xl bg-secondary text-primary transition-colors duration-500 group-hover:bg-primary-foreground/15 group-hover:text-primary-foreground"
+                                        ><svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24"
+                                            width="24"
+                                            height="24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                            class="size-7"
+                                        >
+                                            <path
+                                                d="M2 18h20v2H2zm2 0v-4a8 8 0 0 1 16 0v4M10 10V5h4v5"
+                                            /></svg></span
+                                    ><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        width="24"
+                                        height="24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        class="size-6 text-muted-foreground transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary-foreground"
+                                    >
+                                        <path d="M7 17 17 7M7 7h10v10" /></svg></span
+                                ><strong
+                                    class="relative mt-8 block font-display text-2xl font-bold transition-colors duration-500 group-hover:text-primary-foreground"
+                                    >Field worker</strong
+                                ><span
+                                    class="relative mt-2 block text-sm text-muted-foreground transition-colors duration-500 group-hover:text-primary-foreground/80"
+                                    >View tasks and submit resolutions</span
+                                ></a
+                            >
+                        </div>
+                    </div>
+                </section>
+                <!-- Common local issue categories -->
+                <section class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+                    <div class="reveal" style="transition-delay: 0ms">
+                        <p class="text-sm font-semibold uppercase tracking-widest text-primary">
+                            What you can report
+                        </p>
+                        <h2 class="mt-3 text-4xl font-bold md:text-5xl">Common local issues</h2>
+                        <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+                            Choose the closest category when you report. Clear details and a precise
+                            location help staff understand the concern.
+                        </p>
+                    </div>
+                    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        <div class="reveal h-full" style="transition-delay: 0ms">
+                            <article
+                                class="h-full rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lift"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    class="font-display text-sm font-bold text-primary"
+                                    >01</span
+                                >
+                                <h3 class="mt-5 text-lg font-bold">Roads &amp; potholes</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                    Potholes and visible damage on local roads.
+                                </p>
+                            </article>
+                        </div>
+                        <div class="reveal h-full" style="transition-delay: 110ms">
+                            <article
+                                class="h-full rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lift"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    class="font-display text-sm font-bold text-primary"
+                                    >02</span
+                                >
+                                <h3 class="mt-5 text-lg font-bold">Street lighting</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                    Street lights that are broken or no longer working.
+                                </p>
+                            </article>
+                        </div>
+                        <div class="reveal h-full" style="transition-delay: 220ms">
+                            <article
+                                class="h-full rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lift"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    class="font-display text-sm font-bold text-primary"
+                                    >03</span
+                                >
+                                <h3 class="mt-5 text-lg font-bold">Waste collection</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                    Overflowing bins, accumulated rubbish, or missed collection.
+                                </p>
+                            </article>
+                        </div>
+                        <div class="reveal h-full" style="transition-delay: 330ms">
+                            <article
+                                class="h-full rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lift"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    class="font-display text-sm font-bold text-primary"
+                                    >04</span
+                                >
+                                <h3 class="mt-5 text-lg font-bold">Water &amp; drainage</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                    Water or sewage leaks and blocked drains.
+                                </p>
+                            </article>
+                        </div>
+                    </div>
+                    <p class="mt-6 text-sm leading-relaxed text-muted-foreground">
+                        If your concern does not fit these options, choose
+                        <strong class="font-semibold text-foreground">Other</strong> in the report
+                        form and describe it clearly.
+                    </p>
+                </section>
+                <!-- About CivicFix -->
+                <section class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+                    <div class="reveal">
+                        <p class="text-sm font-semibold uppercase tracking-widest text-primary">
+                            About CivicFix
+                        </p>
+                        <h2 class="mt-3 text-4xl font-bold md:text-5xl">
+                            One clear path from report to resolution
+                        </h2>
+                        <p class="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
+                            CivicFix brings residents and municipal teams together around a
+                            straightforward process for reporting local issues, assigning work, and
+                            following progress.
+                        </p>
+                    </div>
+                    <div class="mt-8 grid gap-5 md:grid-cols-3">
+                        <div class="reveal h-full" style="transition-delay: 0ms">
+                            <article
+                                class="h-full rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lift"
+                            >
+                                <h3 class="text-lg font-bold">For residents</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                    Share the location and details of a problem, then use its
+                                    complaint ID to check for updates.
+                                </p>
+                            </article>
+                        </div>
+                        <div class="reveal h-full" style="transition-delay: 110ms">
+                            <article
+                                class="h-full rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lift"
+                            >
+                                <h3 class="text-lg font-bold">For municipal teams</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                    Review and categorize complaints, route them to the right
+                                    department, and assign field work.
+                                </p>
+                            </article>
+                        </div>
+                        <div class="reveal h-full" style="transition-delay: 220ms">
+                            <article
+                                class="h-full rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lift"
+                            >
+                                <h3 class="text-lg font-bold">After the work</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                    Follow the status timeline and share feedback once an issue has
+                                    been addressed.
+                                </p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+                <!-- Frequently asked questions -->
+                <section id="homepage-faq" class="mx-auto max-w-6xl px-5 py-12 md:py-16">
+                    <div class="reveal">
+                        <p class="text-sm font-semibold uppercase tracking-widest text-primary">
+                            Help and guidance
+                        </p>
+                        <h2 class="mt-3 text-4xl font-bold md:text-5xl">
+                            Frequently asked questions
+                        </h2>
+                        <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+                            Quick answers to common questions about using the CivicFix portal.
+                        </p>
+                    </div>
+                    <div class="faq-grid mt-8 grid gap-4 sm:grid-cols-2">
+                        <details
+                            name="civicfix-faq"
+                            class="reveal rounded-2xl border border-border bg-card p-6 shadow-soft"
+                            style="transition-delay: 0ms"
+                        >
+                            <summary class="cursor-pointer text-base font-semibold text-foreground">
+                                How do I report a civic issue?
+                            </summary>
+                            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+                                Choose the Resident portal, describe the issue, and add its location
+                                and supporting details. Keep the complaint ID to follow its status.
+                            </p>
+                        </details>
+                        <details
+                            name="civicfix-faq"
+                            class="reveal rounded-2xl border border-border bg-card p-6 shadow-soft"
+                            style="transition-delay: 110ms"
+                        >
+                            <summary class="cursor-pointer text-base font-semibold text-foreground">
+                                How can I track a complaint?
+                            </summary>
+                            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+                                Open Status Tracking and enter the complaint ID to view the tracking
+                                timeline.
+                            </p>
+                        </details>
+                        <details
+                            name="civicfix-faq"
+                            class="reveal rounded-2xl border border-border bg-card p-6 shadow-soft"
+                            style="transition-delay: 220ms"
+                        >
+                            <summary class="cursor-pointer text-base font-semibold text-foreground">
+                                What can municipal staff do here?
+                            </summary>
+                            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+                                The admin portal demonstrates how staff can classify complaints,
+                                route them by department and ward, and assign field work.
+                            </p>
+                        </details>
+                        <details
+                            name="civicfix-faq"
+                            class="reveal rounded-2xl border border-border bg-card p-6 shadow-soft"
+                            style="transition-delay: 330ms"
+                        >
+                            <summary class="cursor-pointer text-base font-semibold text-foreground">
+                                Are reports sent to city services?
+                            </summary>
+                            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+                                No. CivicFix is a frontend demo; information and files entered here
+                                are not sent to or saved by a city service.
+                            </p>
+                        </details>
+                    </div>
+                </section>
+            </main>
+            <!-- Site footer -->
+            <footer class="mt-24 border-t border-border bg-card">
+                <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+                    <div>
+                        <a
+                            class="group flex items-center gap-2.5"
+                            aria-label="CivicFix home"
+                            href="index.html"
+                            ><span
+                                class="grid size-9 place-items-center rounded-xl bg-brand shadow-lift transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105"
+                                ><svg viewBox="0 0 64 64" class="size-6" aria-hidden="true">
+                                    <path
+                                        d="M32 11c-8.300 0-15 6.500-15 14.600C17 36.500 32 51 32 51s15-14.500 15-25.400C47 17.500 40.300 11 32 11z"
+                                        class="fill-primary-foreground"
+                                    ></path>
+                                    <path
+                                        d="M25.500 26l4.700 4.700 8.600-9"
+                                        fill="none"
+                                        stroke-width="4.500"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="stroke-primary"
+                                    ></path></svg></span
+                            ><span class="font-display text-xl font-bold tracking-tight"
+                                >Civic<span class="text-primary">Fix</span></span
+                            ></a
+                        >
+                        <p class="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
+                            Smart Civic Issue Reporting and Resolution Portal.
+                        </p>
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-semibold uppercase tracking-wider text-foreground">
+                            Complaints
+                        </h2>
+                        <ul class="mt-4 space-y-2.5">
+                            <li>
+                                <a
+                                    class="text-sm text-muted-foreground transition-colors hover:text-primary"
+                                    href="complaint-registration.html"
+                                    >Complaint Registration</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    class="text-sm text-muted-foreground transition-colors hover:text-primary"
+                                    href="complaint-validation.html"
+                                    >Complaint Validation</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    class="text-sm text-muted-foreground transition-colors hover:text-primary"
+                                    href="status-tracking.html"
+                                    >Status Tracking</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    class="text-sm text-muted-foreground transition-colors hover:text-primary"
+                                    href="feedback-and-rating.html"
+                                    >Feedback and Rating</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-semibold uppercase tracking-wider text-foreground">
+                            Portals
+                        </h2>
+                        <ul class="mt-4 space-y-2.5">
+                            <li>
+                                <a
+                                    class="text-sm text-muted-foreground transition-colors hover:text-primary"
+                                    href="field-worker.html"
+                                    >Field Worker Interface</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    class="text-sm text-muted-foreground transition-colors hover:text-primary"
+                                    href="municipal-admin.html"
+                                    >Municipal Admin</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    class="text-sm text-muted-foreground transition-colors hover:text-primary"
+                                    href="forms.html"
+                                    >All Forms</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="border-t border-border">
+                    <p class="mx-auto max-w-6xl px-5 py-5 text-sm text-muted-foreground">
+                        © 2026 CivicFix Team. All rights reserved.
+                    </p>
+                </div>
+            </footer>
+        </div>
+    </body>
+</html>

@@ -1,12 +1,13 @@
 {
   "rewrites": [
-    {
-      "source": "/",
-      "destination": "/html/index.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/html/$1"
-    }
+    { "source": "/", "destination": "/html/index.html" },
+    { "source": "/citizen", "destination": "/html/citizen.html" },
+    { "source": "/field-worker", "destination": "/html/field-worker.html" },
+    { "source": "/municipal-admin", "destination": "/html/municipal-admin.html" },
+    { "source": "/complaint-registration", "destination": "/html/complaint-registration.html" },
+    { "source": "/complaint-validation", "destination": "/html/complaint-validation.html" },
+    { "source": "/status-tracking", "destination": "/html/status-tracking.html" },
+    { "source": "/feedback-and-rating", "destination": "/html/feedback-and-rating.html" },
+    { "source": "/forms", "destination": "/html/forms.html" }
   ]
 }
