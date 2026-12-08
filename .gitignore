@@ -1,0 +1,20 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Local deployment and editor settings
+.vercel/
+.vscode/
+
+# Dependencies, build output, and test artifacts
+node_modules/
+dist/
+coverage/
+__pycache__/
+*.py[cod]
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
