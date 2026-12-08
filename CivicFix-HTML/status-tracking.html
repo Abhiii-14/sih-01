@@ -8,7 +8,7 @@
             name="description"
             content="Follow a civic complaint update by update until it is resolved."
         />
-        <link rel="icon" href="assets/civicfix-emblem.png" type="image/png" />
+        <link rel="icon" href="/assets/civicfix-emblem.png?v=2" type="image/png" sizes="64x64" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
@@ -283,140 +283,39 @@
                         </section>
                     </div>
                     <section
-                        id="exampleComplaint"
-                        aria-labelledby="exampleComplaintTitle"
-                        class="animate-fade-up mx-auto w-full max-w-md rounded-3xl border border-ink/15 bg-highlight p-6 text-ink shadow-lift md:p-7"
-                    >
-                        <div class="animate-float">
-                            <div class="flex items-center justify-between gap-3">
-                                <span
-                                    class="rounded-full bg-ink-foreground/55 px-3 py-1 text-xs font-bold text-ink"
-                                    >CF-9901</span
-                                ><span
-                                    id="exampleComplaintTitle"
-                                    class="text-xs font-medium uppercase tracking-widest text-ink/75"
-                                    >Example complaint</span
-                                >
-                            </div>
-                            <h2 class="mt-5 font-display text-2xl font-bold">Pothole Repair</h2>
-                            <p class="mt-1 flex items-center gap-1.5 text-sm text-ink/75">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 24 24"
-                                    width="24"
-                                    height="24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                    class="size-4"
-                                >
-                                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
-                                    <circle cx="12" cy="10" r="3" /></svg
-                                >Cross Street, Ward 12
-                            </p>
-                            <div class="relative mt-8">
-                                <div class="absolute left-4 right-4 top-4 h-0.5 bg-ink/15"></div>
-                                <div class="absolute left-4 right-4 top-4 h-0.5">
-                                    <div
-                                        class="animate-fill h-full w-2/3 origin-left bg-primary-glow"
-                                    ></div>
-                                </div>
-                                <ol
-                                    aria-label="Example complaint progress"
-                                    class="relative grid grid-cols-4"
-                                >
-                                    <li class="flex flex-col items-start gap-2 text-xs font-medium">
-                                        <span
-                                            class="grid size-8 place-items-center rounded-full border-2 border-primary-glow bg-primary-glow text-ink"
-                                            ><svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                width="24"
-                                                height="24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="3"
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                aria-hidden="true"
-                                                class="size-4"
-                                            >
-                                                <path d="m20 6-11 11-5-5" /></svg></span
-                                        ><span>Reported</span>
-                                    </li>
-                                    <li
-                                        class="flex flex-col items-center gap-2 text-xs font-medium"
-                                    >
-                                        <span
-                                            class="grid size-8 place-items-center rounded-full border-2 border-primary-glow bg-primary-glow text-ink"
-                                            ><svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                width="24"
-                                                height="24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="3"
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                aria-hidden="true"
-                                                class="size-4"
-                                            >
-                                                <path d="m20 6-11 11-5-5" /></svg></span
-                                        ><span>Reviewed</span>
-                                    </li>
-                                    <li
-                                        class="flex flex-col items-center gap-2 text-xs font-medium"
-                                    >
-                                        <span
-                                            class="grid size-8 place-items-center rounded-full border-2 border-highlight bg-ink text-highlight"
-                                            ><span
-                                                class="size-2 animate-pulse rounded-full bg-highlight"
-                                            ></span></span
-                                        ><span>Assigned</span>
-                                    </li>
-                                    <li class="flex flex-col items-end gap-2 text-xs font-medium">
-                                        <span
-                                            class="grid size-8 place-items-center rounded-full border-2 border-ink/20 bg-ink/10 text-ink/45"
-                                            ><span
-                                                class="size-1.5 rounded-full bg-ink/35"
-                                            ></span></span
-                                        ><span class="text-ink/55">Resolved</span>
-                                    </li>
-                                </ol>
-                            </div>
-                        </div>
-                    </section>
-                    <section
                         id="updateSection"
                         hidden
-                        class="animate-pop rounded-3xl border border-border bg-card p-6 shadow-soft md:p-8"
+                        data-status="progress"
+                        class="tracking-panel animate-pop rounded-3xl border border-border bg-card shadow-soft"
                     >
-                        <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="tracking-panel-header">
                             <div class="min-w-0">
-                                <h2 class="text-2xl font-bold">Complaint Update</h2>
-                                <p class="mt-1 text-sm text-muted-foreground">
-                                    TRACKID · TRACKCATEGORY
+                                <p class="tracking-kicker">Complaint status</p>
+                                <h2 class="mt-1 text-2xl font-bold">Tracking details</h2>
+                                <p class="tracking-reference mt-1 text-sm text-muted-foreground">
+                                    <span class="sr-only">Complaint reference: </span>TRACKID ·
+                                    TRACKCATEGORY
                                 </p>
                             </div>
                             <span
-                                class="rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider bg-highlight/25 text-highlight-foreground"
+                                class="tracking-status"
+                                role="status"
                                 >In progress</span
                             >
                         </div>
-                        <ol id="trackingResult" aria-live="polite" class="mt-7 space-y-0">
+                        <ol
+                            id="trackingMilestones"
+                            aria-label="Complaint progress"
+                            class="tracking-milestones"
+                        >
                             <li
-                                class="animate-pop relative grid grid-cols-[auto_minmax(0,1fr)] gap-4 pb-6 last:pb-2"
+                                class="tracking-step animate-pop"
+                                data-state="current"
+                                style="animation-delay: 60ms"
                             >
-                                <span
-                                    class="absolute bottom-0 left-[13px] top-7 w-0.5 bg-border [li:last-child&gt;&amp;]:hidden"
-                                ></span
-                                ><span
-                                    class="relative grid size-7 place-items-center rounded-full border-2 border-primary bg-primary text-primary-foreground"
-                                    ><svg
+                                <span class="tracking-step-marker" aria-hidden="true">
+                                    <span class="tracking-step-dot"></span>
+                                    <svg
                                         xmlns="http://www.w3.org/2000/svg"
                                         viewBox="0 0 24 24"
                                         width="24"
@@ -426,15 +325,128 @@
                                         stroke-width="3"
                                         stroke-linecap="round"
                                         stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="size-3.5"
+                                        class="tracking-step-check"
                                     >
-                                        <path d="m20 6-11 11-5-5" /></svg
-                                ></span>
-                                <p class="min-w-0 pt-0.5 text-sm font-medium">Tracking started</p>
+                                        <path d="m20 6-11 11-5-5" />
+                                    </svg>
+                                </span>
+                                <div class="tracking-step-content">
+                                    <div class="tracking-step-heading">
+                                        <h3>Reported</h3>
+                                        <span class="tracking-step-state">In progress</span>
+                                    </div>
+                                    <p>Your complaint has been received.</p>
+                                </div>
+                            </li>
+                            <li
+                                class="tracking-step animate-pop"
+                                data-state="pending"
+                                style="animation-delay: 120ms"
+                            >
+                                <span class="tracking-step-marker" aria-hidden="true">
+                                    <span class="tracking-step-dot"></span>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        class="tracking-step-check"
+                                    >
+                                        <path d="m20 6-11 11-5-5" />
+                                    </svg>
+                                </span>
+                                <div class="tracking-step-content">
+                                    <div class="tracking-step-heading">
+                                        <h3>Validated</h3>
+                                        <span class="tracking-step-state">Upcoming</span>
+                                    </div>
+                                    <p>Complaint details and location are checked.</p>
+                                </div>
+                            </li>
+                            <li
+                                class="tracking-step animate-pop"
+                                data-state="pending"
+                                style="animation-delay: 180ms"
+                            >
+                                <span class="tracking-step-marker" aria-hidden="true">
+                                    <span class="tracking-step-dot"></span>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        class="tracking-step-check"
+                                    >
+                                        <path d="m20 6-11 11-5-5" />
+                                    </svg>
+                                </span>
+                                <div class="tracking-step-content">
+                                    <div class="tracking-step-heading">
+                                        <h3>Reviewed</h3>
+                                        <span class="tracking-step-state">Upcoming</span>
+                                    </div>
+                                    <p>Municipal staff review and classify the issue.</p>
+                                </div>
+                            </li>
+                            <li
+                                class="tracking-step animate-pop"
+                                data-state="pending"
+                                style="animation-delay: 240ms"
+                            >
+                                <span class="tracking-step-marker" aria-hidden="true">
+                                    <span class="tracking-step-dot"></span>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        class="tracking-step-check"
+                                    >
+                                        <path d="m20 6-11 11-5-5" />
+                                    </svg>
+                                </span>
+                                <div class="tracking-step-content">
+                                    <div class="tracking-step-heading">
+                                        <h3>Assigned</h3>
+                                        <span class="tracking-step-state">Upcoming</span>
+                                    </div>
+                                    <p>The issue is assigned to the responsible field team.</p>
+                                </div>
+                            </li>
+                            <li
+                                class="tracking-step animate-pop"
+                                data-state="pending"
+                                style="animation-delay: 300ms"
+                            >
+                                <span class="tracking-step-marker" aria-hidden="true">
+                                    <span class="tracking-step-dot"></span>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        class="tracking-step-check"
+                                    >
+                                        <path d="m20 6-11 11-5-5" />
+                                    </svg>
+                                </span>
+                                <div class="tracking-step-content">
+                                    <div class="tracking-step-heading">
+                                        <h3>Resolved</h3>
+                                        <span class="tracking-step-state">Upcoming</span>
+                                    </div>
+                                    <p>Work is complete and the outcome is recorded.</p>
+                                </div>
                             </li>
                         </ol>
-                        <form id="updateForm" class="mt-4">
+                        <p class="tracking-demo-note">
+                            Demo tracker: updates are only shown on this page and are not
+                            connected to a live city service.
+                        </p>
+                        <section
+                            class="tracking-activity"
+                            hidden
+                            aria-labelledby="trackingActivityTitle"
+                        >
+                            <div class="tracking-activity-heading">
+                                <h3 id="trackingActivityTitle">Recent updates</h3>
+                                <span>Update history</span>
+                            </div>
+                            <ol id="trackingResult" aria-live="polite"></ol>
+                        </section>
+                        <form id="updateForm" class="tracking-update-form mt-4">
                             <div class="space-y-2">
                                 <label
                                     for="updateText"
@@ -472,8 +484,9 @@
                                         >Update
                                     </button>
                                 </div>
-                                <p class="text-xs leading-relaxed text-muted-foreground">
-                                    Enter update (type Resolved when fixed)
+                                <p class="tracking-update-hint">
+                                    Enter a stage name to advance the timeline, or add a custom
+                                    update. Type Resolved to finish.
                                 </p>
                             </div>
                         </form>

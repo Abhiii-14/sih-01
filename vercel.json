@@ -1,13 +1,25 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/html/index.html" },
-    { "source": "/citizen", "destination": "/html/citizen.html" },
-    { "source": "/field-worker", "destination": "/html/field-worker.html" },
-    { "source": "/municipal-admin", "destination": "/html/municipal-admin.html" },
-    { "source": "/complaint-registration", "destination": "/html/complaint-registration.html" },
-    { "source": "/complaint-validation", "destination": "/html/complaint-validation.html" },
-    { "source": "/status-tracking", "destination": "/html/status-tracking.html" },
-    { "source": "/feedback-and-rating", "destination": "/html/feedback-and-rating.html" },
-    { "source": "/forms", "destination": "/html/forms.html" }
+    { "source": "/css/:path*", "destination": "/CivicFix-HTML/css/:path*" },
+    { "source": "/js/:path*", "destination": "/CivicFix-HTML/js/:path*" },
+    { "source": "/assets/:path*", "destination": "/CivicFix-HTML/assets/:path*" },
+    { "source": "/index.html", "destination": "/CivicFix-HTML/index.html" },
+    { "source": "/citizen.html", "destination": "/CivicFix-HTML/citizen.html" },
+    { "source": "/field-worker.html", "destination": "/CivicFix-HTML/field-worker.html" },
+    { "source": "/municipal-admin.html", "destination": "/CivicFix-HTML/municipal-admin.html" },
+    { "source": "/complaint-registration.html", "destination": "/CivicFix-HTML/complaint-registration.html" },
+    { "source": "/complaint-validation.html", "destination": "/CivicFix-HTML/complaint-validation.html" },
+    { "source": "/status-tracking.html", "destination": "/CivicFix-HTML/status-tracking.html" },
+    { "source": "/feedback-and-rating.html", "destination": "/CivicFix-HTML/feedback-and-rating.html" },
+    { "source": "/forms.html", "destination": "/CivicFix-HTML/forms.html" },
+    { "source": "/", "destination": "/CivicFix-HTML/index.html" },
+    { "source": "/citizen", "destination": "/CivicFix-HTML/citizen.html" },
+    { "source": "/field-worker", "destination": "/CivicFix-HTML/field-worker.html" },
+    { "source": "/municipal-admin", "destination": "/CivicFix-HTML/municipal-admin.html" },
+    { "source": "/complaint-registration", "destination": "/CivicFix-HTML/complaint-registration.html" },
+    { "source": "/complaint-validation", "destination": "/CivicFix-HTML/complaint-validation.html" },
+    { "source": "/status-tracking", "destination": "/CivicFix-HTML/status-tracking.html" },
+    { "source": "/feedback-and-rating", "destination": "/CivicFix-HTML/feedback-and-rating.html" },
+    { "source": "/forms", "destination": "/CivicFix-HTML/forms.html" }
   ]
 }

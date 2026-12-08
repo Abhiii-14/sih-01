@@ -339,22 +339,35 @@ const tracking = $("#trackingForm");
 if (tracking) {
     const section = $("#updateSection"),
         list = $("#trackingResult"),
+        milestones = $$("#trackingMilestones > li", section),
+        activity = $(".tracking-activity", section),
         update = $("#updateForm"),
-        badge = $("span.rounded-full", section),
-        info = $("h2 + p", section),
-        first = list.firstElementChild.cloneNode(true);
+        badge = $(".tracking-status", section),
+        info = $(".tracking-reference", section),
+        stageLabels = ["reported", "validated", "reviewed", "assigned", "resolved"];
     let currentId = "";
+    let currentStage = 0;
     const complete = document.createElement("p");
-    complete.className =
-        "animate-pop mt-4 rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-medium text-success";
+    complete.className = "tracking-complete";
     complete.hidden = true;
     section.append(complete);
+    function setStage(stageIndex) {
+        currentStage = stageIndex;
+        milestones.forEach((milestone, index) => {
+            const isComplete =
+                    index < stageIndex || (stageIndex === stageLabels.length - 1 && index === stageIndex),
+                isCurrent = index === stageIndex && stageIndex < stageLabels.length - 1;
+            milestone.dataset.state = isComplete ? "complete" : isCurrent ? "current" : "pending";
+            $(".tracking-step-state", milestone).textContent = isComplete
+                ? "Complete"
+                : isCurrent
+                  ? "In progress"
+                  : "Upcoming";
+        });
+    }
     function setDone(done) {
         badge.textContent = done ? "Resolved" : "In progress";
-        badge.classList.toggle("bg-success/15", done);
-        badge.classList.toggle("text-success", done);
-        badge.classList.toggle("bg-highlight/25", !done);
-        badge.classList.toggle("text-highlight-foreground", !done);
+        section.dataset.status = done ? "resolved" : "progress";
         update.hidden = done;
         complete.hidden = !done;
         complete.textContent = done
@@ -368,8 +381,10 @@ if (tracking) {
         const category = String(data.get("category")).trim();
         if (!currentId || !category) return;
         info.textContent = `${currentId} · ${category}`;
-        list.replaceChildren(first.cloneNode(true));
+        list.replaceChildren();
+        activity.hidden = true;
         update.reset();
+        setStage(0);
         setDone(false);
         section.hidden = false;
     });
@@ -377,16 +392,27 @@ if (tracking) {
         event.preventDefault();
         const text = String(new FormData(update).get("updateText")).trim();
         if (!text || update.hidden) return;
-        const done = resolved(text),
-            item = first.cloneNode(true);
-        $("p", item).textContent = text;
-        if (!done) {
-            const circle = item.children[1];
-            circle.classList.remove("bg-primary", "text-primary-foreground");
-            circle.classList.add("bg-card", "text-primary");
-            circle.innerHTML = '<span class="size-2 rounded-full bg-primary"></span>';
-        }
+        const stageIndex = stageLabels.indexOf(text.toLowerCase()),
+            done = resolved(text);
+        if (stageIndex >= 0) setStage(Math.max(currentStage, stageIndex));
+        const item = document.createElement("li"),
+            marker = document.createElement("span"),
+            content = document.createElement("div"),
+            message = document.createElement("p"),
+            time = document.createElement("time"),
+            timestamp = new Date();
+        item.className = "tracking-update-item animate-pop";
+        marker.className = "tracking-update-marker";
+        marker.setAttribute("aria-hidden", "true");
+        message.className = "tracking-update-message";
+        message.textContent = text;
+        time.className = "tracking-update-time";
+        time.dateTime = timestamp.toISOString();
+        time.textContent = timestamp.toLocaleString();
+        content.append(message, time);
+        item.append(marker, content);
         list.append(item);
+        activity.hidden = false;
         update.reset();
         setDone(done);
     });
